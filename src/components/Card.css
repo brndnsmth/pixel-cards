@@ -504,3 +504,191 @@
     opacity: 1;
   }
 }
+
+/* ===== GAME STATE STYLES ===== */
+
+/* Card sizes */
+.card--small {
+  --card-width: 140px;
+  --card-height: 196px;
+}
+
+.card--small .card__cost {
+  width: 30px;
+  height: 30px;
+  top: -6px;
+  left: -6px;
+}
+
+.card--small .cost-value {
+  font-size: 11px;
+}
+
+.card--small .card__name span {
+  font-size: 6px;
+}
+
+.card--small .card__effect p {
+  font-size: 5px;
+}
+
+.card--small .stat-value {
+  font-size: 8px;
+}
+
+.card--small .pixel-icon {
+  font-size: 32px;
+}
+
+.card--tiny {
+  --card-width: 100px;
+  --card-height: 140px;
+}
+
+.card--tiny .card__cost {
+  width: 24px;
+  height: 24px;
+  top: -4px;
+  left: -4px;
+}
+
+.card--tiny .cost-value {
+  font-size: 9px;
+}
+
+.card--tiny .card__name {
+  padding: 4px 4px 4px 20px;
+}
+
+.card--tiny .card__name span {
+  font-size: 5px;
+}
+
+.card--tiny .card__effect {
+  display: none;
+}
+
+.card--tiny .stat {
+  padding: 2px 6px;
+}
+
+.card--tiny .stat-value {
+  font-size: 7px;
+}
+
+.card--tiny .stat-icon {
+  font-size: 8px;
+}
+
+.card--tiny .pixel-icon {
+  font-size: 24px;
+}
+
+.card--tiny .card__rarity {
+  font-size: 6px;
+}
+
+/* Selected card */
+.card.selected {
+  transform: translateY(-20px);
+}
+
+.card.selected .card__inner {
+  box-shadow: 0 0 30px 10px rgba(255, 215, 0, 0.6);
+}
+
+/* Unplayable cards (not enough mana) */
+.card.unplayable {
+  opacity: 0.6;
+  filter: grayscale(0.5);
+  cursor: not-allowed;
+}
+
+/* Targetable cards */
+.card.targetable {
+  cursor: crosshair;
+  animation: targetPulse 0.8s ease-in-out infinite;
+}
+
+@keyframes targetPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px 3px rgba(255, 0, 0, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px 8px rgba(255, 0, 0, 0.8);
+  }
+}
+
+/* Cards on the board */
+.card.on-board {
+  cursor: pointer;
+}
+
+.card.on-board.hovered .card__inner {
+  transform: rotateX(var(--rotate-x, 0deg)) rotateY(var(--rotate-y, 0deg)) scale(1.05);
+}
+
+/* Can attack indicator */
+.card.can-attack {
+  animation: attackReady 1s ease-in-out infinite;
+}
+
+@keyframes attackReady {
+  0%, 100% {
+    box-shadow: 0 0 15px 5px rgba(0, 255, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 25px 10px rgba(0, 255, 0, 0.7);
+  }
+}
+
+/* Frozen card */
+.card.frozen .card__frame {
+  filter: brightness(0.8) saturate(0.5);
+}
+
+.card.frozen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(100, 200, 255, 0.3);
+  border-radius: var(--card-radius);
+  pointer-events: none;
+}
+
+/* Status indicators */
+.card__status {
+  position: absolute;
+  font-size: 20px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+  z-index: 10;
+}
+
+.card__status.frozen-indicator {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40px;
+}
+
+.card__status.shield-indicator {
+  bottom: 60px;
+  right: 10px;
+}
+
+.card__status.stealth-indicator {
+  bottom: 60px;
+  left: 10px;
+}
+
+/* Damaged health stat */
+.stat.health.damaged .stat-value {
+  color: #ff6b6b;
+  animation: damagePulse 0.5s ease-in-out;
+}
+
+@keyframes damagePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+

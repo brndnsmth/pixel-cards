@@ -2,21 +2,25 @@ import { useState, useEffect } from 'react';
 import Hand from './components/Hand';
 import Deck from './components/Deck';
 import Card from './components/Card';
+import GameBoard from './components/GameBoard';
 import { createDeck, drawCards } from './data/cards';
 import './App.css';
 
 function App() {
+  const [gameMode, setGameMode] = useState('menu'); // 'menu', 'showcase', 'battle'
   const [deck, setDeck] = useState([]);
   const [hand, setHand] = useState([]);
   const [selectedCard, setSelectedCard] = useState(null);
   const [drawingCard, setDrawingCard] = useState(null);
 
-  // Initialize game
+  // Initialize showcase
   useEffect(() => {
-    startNewGame();
-  }, []);
+    if (gameMode === 'showcase') {
+      startShowcase();
+    }
+  }, [gameMode]);
 
-  const startNewGame = () => {
+  const startShowcase = () => {
     const newDeck = createDeck();
     const { drawn, remaining } = drawCards(newDeck, 7);
     setDeck(remaining);
@@ -29,7 +33,6 @@ function App() {
     
     const { drawn, remaining } = drawCards(deck, 1);
     
-    // Show drawing animation
     setDrawingCard(drawn[0]);
     
     setTimeout(() => {
@@ -47,6 +50,56 @@ function App() {
     setSelectedCard(null);
   };
 
+  // Main Menu
+  if (gameMode === 'menu') {
+    return (
+      <div className="app menu-screen">
+        <div className="bg-particles">
+          {Array.from({ length: 30 }).map((_, i) => (
+            <div key={i} className="particle" style={{
+              left: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 5}s`,
+              animationDuration: `${5 + Math.random() * 5}s`,
+            }} />
+          ))}
+        </div>
+        
+        <div className="menu-container">
+          <h1 className="menu-title">✨ Pixel Cards ✨</h1>
+          <p className="menu-subtitle">A Retro Card Battle Game</p>
+          
+          <div className="menu-buttons">
+            <button 
+              className="menu-button battle"
+              onClick={() => setGameMode('battle')}
+            >
+              ⚔️ Battle AI
+              <span className="button-desc">Play a strategic card game against AI</span>
+            </button>
+            
+            <button 
+              className="menu-button showcase"
+              onClick={() => setGameMode('showcase')}
+            >
+              🃏 Card Showcase
+              <span className="button-desc">View cards and holographic effects</span>
+            </button>
+          </div>
+          
+          <div className="menu-footer">
+            <p>Built with Claude Opus 4.5</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Battle Mode
+  if (gameMode === 'battle') {
+    return <GameBoard onBackToMenu={() => setGameMode('menu')} />;
+  }
+
+  // Showcase Mode
   return (
     <div className="app">
       {/* Background particles */}
@@ -66,8 +119,8 @@ function App() {
         <p className="subtitle">Hover over cards to see the holographic effect!</p>
       </header>
 
-      {/* Main game area */}
-      <main className="game-area">
+      {/* Main showcase area */}
+      <main className="showcase-area">
         {/* Deck area */}
         <div className="deck-area">
           <Deck 
@@ -92,8 +145,11 @@ function App() {
 
       {/* Controls */}
       <div className="controls">
-        <button className="control-button shuffle" onClick={startNewGame}>
-          🔄 New Game
+        <button className="control-button back" onClick={() => setGameMode('menu')}>
+          ← Menu
+        </button>
+        <button className="control-button shuffle" onClick={startShowcase}>
+          🔄 Shuffle
         </button>
         <div className="hand-count">
           Hand: {hand.length}/10

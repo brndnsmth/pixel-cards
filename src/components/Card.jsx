@@ -2,7 +2,18 @@ import { useState, useRef } from 'react';
 import { CARD_TYPES, CARD_COLORS, RARITIES } from '../data/cards';
 import './Card.css';
 
-const Card = ({ card, isDrawing = false, style = {}, onClick }) => {
+const Card = ({ 
+  card, 
+  isDrawing = false, 
+  style = {}, 
+  onClick,
+  isSelected = false,
+  isPlayable = true,
+  isTargetable = false,
+  isOnBoard = false,
+  canAttack = false,
+  size = 'normal' // 'normal', 'small', 'tiny'
+}) => {
   const [rotation, setRotation] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
   const cardRef = useRef(null);
@@ -10,7 +21,7 @@ const Card = ({ card, isDrawing = false, style = {}, onClick }) => {
   const colors = CARD_COLORS[card.color];
 
   const handleMouseMove = (e) => {
-    if (!cardRef.current) return;
+    if (!cardRef.current || size === 'tiny') return;
     
     const rect = cardRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
@@ -55,10 +66,12 @@ const Card = ({ card, isDrawing = false, style = {}, onClick }) => {
     ...style,
   };
 
+  const sizeClass = size === 'small' ? 'card--small' : size === 'tiny' ? 'card--tiny' : '';
+
   return (
     <div
       ref={cardRef}
-      className={`card ${getRarityClass()} ${card.type} ${isHovered ? 'hovered' : ''} ${isDrawing ? 'drawing' : ''}`}
+      className={`card ${getRarityClass()} ${card.type} ${isHovered ? 'hovered' : ''} ${isDrawing ? 'drawing' : ''} ${isSelected ? 'selected' : ''} ${!isPlayable ? 'unplayable' : ''} ${isTargetable ? 'targetable' : ''} ${isOnBoard ? 'on-board' : ''} ${canAttack ? 'can-attack' : ''} ${sizeClass} ${card.isFrozen ? 'frozen' : ''}`}
       style={cardStyle}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -99,17 +112,19 @@ const Card = ({ card, isDrawing = false, style = {}, onClick }) => {
                 <span className="stat-icon">⚔</span>
                 <span className="stat-value">{card.attack}</span>
               </div>
-              <div className="stat health">
+              <div className={`stat health ${card.currentHealth !== undefined && card.currentHealth < card.health ? 'damaged' : ''}`}>
                 <span className="stat-icon">❤</span>
-                <span className="stat-value">{card.health}</span>
+                <span className="stat-value">{card.currentHealth !== undefined ? card.currentHealth : card.health}</span>
               </div>
             </div>
           )}
 
           {/* Effect Text */}
-          <div className="card__effect">
-            <p>{card.effect}</p>
-          </div>
+          {size !== 'tiny' && (
+            <div className="card__effect">
+              <p>{card.effect}</p>
+            </div>
+          )}
 
           {/* Rarity Indicator */}
           <div className="card__rarity">
@@ -119,6 +134,11 @@ const Card = ({ card, isDrawing = false, style = {}, onClick }) => {
             {card.rarity === RARITIES.UNCOMMON && '◆'}
             {card.rarity === RARITIES.COMMON && '●'}
           </div>
+          
+          {/* Status indicators */}
+          {card.isFrozen && <div className="card__status frozen-indicator">❄️</div>}
+          {card.hasShield && <div className="card__status shield-indicator">🛡️</div>}
+          {card.hasStealth && <div className="card__status stealth-indicator">👁️</div>}
         </div>
 
         {/* Holographic Effects Layer */}
