@@ -1,0 +1,78 @@
+.hand {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 20px;
+  min-height: 350px;
+  perspective: 1500px;
+}
+
+.hand__cards {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  position: relative;
+}
+
+.hand__card-wrapper {
+  margin: 0 -30px; /* Overlap cards */
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: bottom center;
+}
+
+.hand__card-wrapper:hover {
+  transform: translateY(-40px) scale(1.05) !important;
+  z-index: 1000 !important;
+}
+
+/* First and last card adjustments */
+.hand__card-wrapper:first-child {
+  margin-left: 0;
+}
+
+.hand__card-wrapper:last-child {
+  margin-right: 0;
+}
+
+/* Staggered entrance animation */
+.hand__card-wrapper {
+  animation: cardEntrance 0.5s ease-out backwards;
+}
+
+.hand__card-wrapper:nth-child(1) { animation-delay: 0s; }
+.hand__card-wrapper:nth-child(2) { animation-delay: 0.1s; }
+.hand__card-wrapper:nth-child(3) { animation-delay: 0.2s; }
+.hand__card-wrapper:nth-child(4) { animation-delay: 0.3s; }
+.hand__card-wrapper:nth-child(5) { animation-delay: 0.4s; }
+.hand__card-wrapper:nth-child(6) { animation-delay: 0.5s; }
+.hand__card-wrapper:nth-child(7) { animation-delay: 0.6s; }
+.hand__card-wrapper:nth-child(8) { animation-delay: 0.7s; }
+.hand__card-wrapper:nth-child(9) { animation-delay: 0.8s; }
+.hand__card-wrapper:nth-child(10) { animation-delay: 0.9s; }
+
+@keyframes cardEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(100px) rotateX(-30deg) scale(0.8);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .hand__card-wrapper {
+    margin: 0 -40px;
+  }
+}
+
+@media (max-width: 900px) {
+  .hand__card-wrapper {
+    margin: 0 -50px;
+  }
+  
+  .hand {
+    min-height: 300px;
+  }
+}

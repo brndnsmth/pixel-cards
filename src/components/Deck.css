@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.deck-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.deck {
+  position: relative;
+  width: 160px;
+  height: 224px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.deck:hover:not(.empty) {
+  transform: scale(1.05);
+}
+
+.deck:active:not(.empty) {
+  transform: scale(0.98);
+}
+
+.deck.empty {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.deck__card {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  transition: transform 0.2s ease;
+}
+
+.deck__card-back {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #1a1a2e, #16213e);
+  border-radius: 10px;
+  border: 4px solid #0f3460;
+  box-shadow: 
+    0 4px 0 rgba(0, 0, 0, 0.4),
+    0 8px 20px rgba(0, 0, 0, 0.5),
+    inset 0 0 20px rgba(0, 100, 200, 0.2);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deck__pattern {
+  width: 90%;
+  height: 90%;
+  border: 3px solid rgba(255, 215, 0, 0.3);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  
+  /* Cross-hatch pattern */
+  background: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 215, 0, 0.05) 10px,
+      rgba(255, 215, 0, 0.05) 20px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 215, 0, 0.05) 10px,
+      rgba(255, 215, 0, 0.05) 20px
+    );
+}
+
+.deck__logo {
+  font-size: 40px;
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+.deck__ornament {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 215, 0, 0.4);
+}
+
+.deck__ornament.top-left {
+  top: 8px;
+  left: 8px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.deck__ornament.top-right {
+  top: 8px;
+  right: 8px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.deck__ornament.bottom-left {
+  bottom: 8px;
+  left: 8px;
+  border-right: none;
+  border-top: none;
+}
+
+.deck__ornament.bottom-right {
+  bottom: 8px;
+  right: 8px;
+  border-left: none;
+  border-top: none;
+}
+
+/* Flying card animation */
+.deck__flying-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  animation: flyToHand 0.5s ease-out forwards;
+  z-index: 100;
+}
+
+@keyframes flyToHand {
+  0% {
+    transform: translateX(0) translateY(0) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+  30% {
+    transform: translateX(50px) translateY(-100px) rotateY(90deg) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(300px) translateY(100px) rotateY(180deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* Deck info */
+.deck__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.deck__count {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 18px;
+  color: #ffd700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.deck__label {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 8px;
+  color: #888;
+  text-transform: uppercase;
+}
+
+/* Draw button */
+.deck__draw-button {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  padding: 12px 20px;
+  background: linear-gradient(145deg, #e94560, #c73e54);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 
+    0 4px 0 #a33347,
+    0 6px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.1s ease;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.deck__draw-button:hover {
+  background: linear-gradient(145deg, #ff5a75, #e94560);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 6px 0 #a33347,
+    0 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+.deck__draw-button:active {
+  transform: translateY(2px);
+  box-shadow: 
+    0 2px 0 #a33347,
+    0 4px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Shuffle animation */
+.deck.shuffling .deck__card {
+  animation: shuffle 0.3s ease-in-out;
+}
+
+@keyframes shuffle {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(-20px) rotate(-5deg); }
+  75% { transform: translateX(20px) rotate(5deg); }
+}
