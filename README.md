@@ -2,6 +2,10 @@
 
 A retro pixel art card game featuring stunning holographic effects inspired by collectible trading cards.
 
+<img width="1289" height="962" alt="Screenshot 2025-11-26 at 4 01 16 PM" src="https://github.com/user-attachments/assets/6c783c38-6a81-4ee1-8249-ceb0bb37d94c" />
+
+<img width="1290" height="965" alt="Screenshot 2025-11-26 at 4 01 28 PM" src="https://github.com/user-attachments/assets/af093792-6dcc-4fe8-80ef-d18333f2eb20" />
+
 ## Features
 
 - **Retro Pixel Art Design** - Cards styled with the "Press Start 2P" font and pixel borders
